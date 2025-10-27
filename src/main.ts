@@ -6,7 +6,8 @@ import { Routes } from '@angular/router';
 
 const routes: Routes = [
   { path: 'login', loadComponent: () => import('./app/features/login/login.component').then(m => m.LoginComponent) },
-  { path: '', redirectTo: '/login', pathMatch: 'full' }
+  { path: 'todo', loadComponent: () => import('./app/features/todo/todo.component').then(m => m.TodoComponent) },
+  { path: '', redirectTo: '/todo', pathMatch: 'full' }
 ];
 
 @Component({
@@ -16,6 +17,7 @@ const routes: Routes = [
   template: `
     <nav>
       <a routerLink="/login">Login</a>
+      <a routerLink="/todo">Todo</a>
     </nav>
     <router-outlet></router-outlet>
   `,
